@@ -10,6 +10,8 @@
 #include "godot_cpp/core/memory.hpp"
 #include "godot_cpp/core/object.hpp"
 
+#include <utility>
+
 namespace blockout::scene {
 
 void CSGInstance3D::_bind_methods() {
@@ -212,7 +214,7 @@ bool CSGInstance3D::exit_edit_mode(CSGShape3D *p_root) {
 	cached_csg_root_id = ObjectID();
 	remove_child(p_root);
 	cached_csg_root_id = root_id;
-	csg_source = packed;
+	csg_source = std::move(packed);
 	return true;
 }
 
