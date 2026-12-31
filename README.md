@@ -5,7 +5,7 @@
 [![Github tag](https://badgen.net/github/tag/qubebit/godot-blockout)](https://github.com/qubebit/godot-blockout/tags)
 [![GitHub](https://img.shields.io/github/license/qubebit/godot-blockout)](https://github.com/qubebit/godot-blockout/blob/master/LICENSE)
 
-Godot plugin for helping with building blockout and greybox levels.
+Godot plugin for helping building blockout and greybox levels.
 
 ![Demo video, showing the conversion of CSG boxes to a CSGInstance3D and mesh baking](./wiki/demo.gif)
 
