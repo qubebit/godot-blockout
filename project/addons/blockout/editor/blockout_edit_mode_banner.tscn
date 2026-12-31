@@ -30,4 +30,4 @@ script = ExtResource("1")
 [node name="Label" type="Label" parent="." unique_id=672968790]
 layout_mode = 2
 theme_type_variation = &"TooltipLabel"
-text = "Edit Mode - Ctrl+E to exit"
+text = "Edit Mode"

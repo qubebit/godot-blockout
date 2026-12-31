@@ -22,13 +22,14 @@ func _setup_editor() -> void:
     _editor = BlockoutEditor.new(self, _toolbar)
 
     _toolbar.edit_mode_toggled.connect(_editor.on_edit_mode_toggled)
-    _toolbar.rebuild_requested.connect(_editor.on_rebuild_requested)
+    _toolbar.convert_requested.connect(_editor.on_convert_requested)
 
     get_editor_interface().get_selection().selection_changed.connect(_editor.on_selection_changed)
 
     _toolbar.hide()
 
     add_control_to_container(CONTAINER_SPATIAL_EDITOR_MENU, _toolbar)
+    _toolbar.set_edit_mode_shortcut(_editor.register_edit_mode_shortcut())
 
 
 func _teardown_editor() -> void:
@@ -53,10 +54,6 @@ func _edit(object: Object) -> void:
 
 func _make_visible(visible: bool) -> void:
     _editor.make_visible(visible)
-
-
-func _forward_3d_gui_input(_viewport_camera: Camera3D, event: InputEvent) -> int:
-    return _editor.handle_viewport_input(event)
 
 
 func _forward_3d_draw_over_viewport(overlay: Control) -> void:
