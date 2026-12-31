@@ -1,6 +1,6 @@
 # CSGInstance3D
 
-`CSGInstance3D` automatically converts CSG shapes into a real mesh when you finish editing them. Any original CSG shapes are kept so you can go back and edit them at any time.
+`CSGInstance3D` automatically converts CSG shapes into a real mesh. Any original CSG shapes are kept so you can go back and edit them at any time.
 
 ## Workflow
 
