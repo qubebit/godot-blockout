@@ -7,8 +7,7 @@
 
 This repository contains a Godot plugin for building blockout and greybox levels.
 
-> [!WARNING]
-> This project is still in early development and is not ready for production use. The API may change without deprecation, and future releases may include breaking changes.
+![Demo video, showing the conversion of CSG boxes to a CSGInstance3D and mesh baking](./wiki/demo.gif)
 
 ## Tools
 
