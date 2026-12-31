@@ -1,50 +1,39 @@
 @tool
 class_name BlockoutToolbar
-extends MenuButton
+extends HBoxContainer
 
 signal edit_mode_toggled(enabled: bool)
-signal rebuild_requested()
+signal convert_requested()
 
-const ITEM_EDIT_MODE := 0
-const ITEM_REBUILD := 1
+@onready var _edit_mode_button: Button = $EditModeButton
+@onready var _convert_button: Button = $ConvertButton
 
 
 func _ready() -> void:
-    _setup_popup()
+    _edit_mode_button.toggled.connect(edit_mode_toggled.emit)
+    _convert_button.pressed.connect(convert_requested.emit)
+    _update_icons()
+
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_THEME_CHANGED and is_node_ready():
+        _update_icons()
+
+
+func set_available_tools(can_edit: bool, can_convert: bool) -> void:
+    _edit_mode_button.visible = can_edit
+    _convert_button.visible = can_convert
+    visible = can_edit or can_convert
 
 
 func set_edit_mode_pressed(enabled: bool) -> void:
-    var popup := get_popup()
-    var idx := popup.get_item_index(ITEM_EDIT_MODE)
-    if idx == -1:
-        return
-    popup.set_item_checked(idx, enabled)
+    _edit_mode_button.set_pressed_no_signal(enabled)
 
 
-func _setup_popup() -> void:
-    var popup := get_popup()
-    popup.clear()
-    popup.add_check_item("Edit Mode", ITEM_EDIT_MODE)
-    popup.add_item("Rebuild Mesh", ITEM_REBUILD)
-    if not popup.id_pressed.is_connected(_on_id_pressed):
-        popup.id_pressed.connect(_on_id_pressed)
+func set_edit_mode_shortcut(shortcut: Shortcut) -> void:
+    _edit_mode_button.shortcut = shortcut
 
 
-func _on_id_pressed(id: int) -> void:
-    match id:
-        ITEM_EDIT_MODE:
-            _toggle_edit_mode()
-        ITEM_REBUILD:
-            _request_rebuild()
-
-
-func _toggle_edit_mode() -> void:
-    var popup := get_popup()
-    var idx := popup.get_item_index(ITEM_EDIT_MODE)
-    if idx == -1:
-        return
-    edit_mode_toggled.emit(not popup.is_item_checked(idx))
-
-
-func _request_rebuild() -> void:
-    rebuild_requested.emit()
+func _update_icons() -> void:
+    _edit_mode_button.icon = get_theme_icon("Edit", "EditorIcons")
+    _convert_button.icon = get_theme_icon("ReparentToNewNode", "EditorIcons")

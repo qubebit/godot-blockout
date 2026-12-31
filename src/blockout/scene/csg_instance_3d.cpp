@@ -10,6 +10,8 @@
 #include "godot_cpp/core/memory.hpp"
 #include "godot_cpp/core/object.hpp"
 
+#include <utility>
+
 namespace blockout::scene {
 
 void CSGInstance3D::_bind_methods() {
@@ -212,7 +214,7 @@ bool CSGInstance3D::exit_edit_mode(CSGShape3D *p_root) {
 	cached_csg_root_id = ObjectID();
 	remove_child(p_root);
 	cached_csg_root_id = root_id;
-	csg_source = packed;
+	csg_source = std::move(packed);
 	return true;
 }
 
@@ -305,7 +307,7 @@ void CSGInstance3D::append_baked_warnings(PackedStringArray &p_warnings) const {
 	}
 
 	if (get_mesh().is_null()) {
-		p_warnings.push_back("No baked mesh yet. Enter CSG edit mode and rebuild to generate the mesh.");
+		p_warnings.push_back("No baked mesh yet. Enter and leave edit mode to create it.");
 	}
 }
 

@@ -7,6 +7,13 @@ func _ready() -> void:
     _setup_banner()
 
 
+func update_text(edit_mode: bool, shortcut: Shortcut) -> void:
+    var text := "Edit Mode" if edit_mode else "CSGInstance3D"
+    if shortcut.has_valid_event():
+        text += " - %s to %s" % [shortcut.get_as_text(), "exit" if edit_mode else "edit"]
+    ($Label as Label).text = text
+
+
 func _setup_banner() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
 

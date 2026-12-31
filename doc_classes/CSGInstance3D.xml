@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <class name="CSGInstance3D" inherits="MeshInstance3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
 	<brief_description>
-		An editable mesh backed by CSG shapes, combined and ready for blockouts.
+		A mesh made from CSG shapes that stay editable.
 	</brief_description>
 	<description>
-		[CSGInstance3D] is a [MeshInstance3D] backed by editable CSG shapes (e.g. [CSGBox3D], [CSGCombiner3D], etc). In edit mode you can add and edit CSG shapes directly; leaving edit mode bakes them into this node's mesh.
-		CSG shapes on their own can't receive baked lighting. Baking them into a real mesh unlocks static lighting with [LightmapGI], while also improving performance and compatibility with other nodes.
+		Converts CSG shapes, such as [CSGBox3D] and [CSGCombiner3D], into a mesh. Edit the shapes in edit mode. Leaving edit mode bakes them into this node's mesh.
+		The mesh includes UV2, so [LightmapGI] can bake lighting for it.
 	</description>
 	<tutorials>
 	</tutorials>
