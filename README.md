@@ -11,7 +11,7 @@ Godot plugin for helping with building blockout and greybox levels.
 
 ## Tools
 
-- `CSGInstance3D` - A `MeshInstance3D` based node backed by CSG nodes. Designed for blockout, greyboxing and prototyping. See [CSGInstance3D](./wiki/csg-instance-3d.md) for details.
+- `CSGInstance3D` - Automatically converts CSG shapes into a real mesh. You can go back and edit the shapes at any time. See [CSGInstance3D](./wiki/csg-instance-3d.md) for details.
 
 ## Wiki
 
