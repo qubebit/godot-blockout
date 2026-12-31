@@ -305,7 +305,7 @@ void CSGInstance3D::append_baked_warnings(PackedStringArray &p_warnings) const {
 	}
 
 	if (get_mesh().is_null()) {
-		p_warnings.push_back("No baked mesh yet. Enter CSG edit mode and rebuild to generate the mesh.");
+		p_warnings.push_back("No baked mesh yet. Enter and leave edit mode to create it.");
 	}
 }
 

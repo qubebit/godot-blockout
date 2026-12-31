@@ -15,4 +15,4 @@ Godot plugin for helping with building blockout and greybox levels.
 
 ## Wiki
 
-- [Development](./wiki/development.md)
+- [Development](./wiki/DEVELOPMENT.md)
